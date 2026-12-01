@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.BearerAuthenticationProvider" Version="11.0.70" />
-        <PackageReference Include="Soenneker.Cloudflare.HttpClient" Version="11.0.567" />
+        <PackageReference Include="Soenneker.Cloudflare.HttpClient" Version="11.0.571" />
         <PackageReference Include="Soenneker.Cloudflare.OpenApiClient" Version="11.0.631" />
 </ItemGroup>
 </Project>
