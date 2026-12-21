@@ -17,7 +17,7 @@ namespace Soenneker.Cloudflare.Utils.Client;
 /// <inheritdoc cref="ICloudflareClientUtil" />
 public sealed class CloudflareClientUtil : ICloudflareClientUtil
 {
-    private const string ApiHost = "api.cloudflare.com";
+    private static readonly string[] _apiHosts = ["api.cloudflare.com"];
 
     private readonly SingletonDictionary<CloudflareOpenApiClient> _clients;
 
@@ -37,7 +37,7 @@ public sealed class CloudflareClientUtil : ICloudflareClientUtil
         System.Net.Http.HttpClient httpClient = await _httpClientUtil.Get(apiKey, token)
                                                                      .NoSync();
 
-        var requestAdapter = new HttpClientRequestAdapter(new BearerAuthenticationProvider(apiKey, ApiHost), httpClient: httpClient);
+        var requestAdapter = new HttpClientRequestAdapter(new BearerAuthenticationProvider(apiKey, _apiHosts), httpClient: httpClient);
 
         return new CloudflareClient(requestAdapter);
     }
